@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Liver Disease Prediction Result</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="result-card">
+
+<div class="header">
+
+<h1>
+
+<i class="fa-solid fa-file-waveform"></i>
+
+Medical Prediction Report
+
+</h1>
+
+<p>
+
+Artificial Intelligence Based Liver Disease Screening
+
+</p>
+
+</div>
+
+<div class="dashboard">
+
+<!-- Patient -->
+
+<div class="info-card">
+
+<i class="fa-solid fa-user card-icon"></i>
+
+<h3>Patient Name</h3>
+
+<p>{{ patient_name }}</p>
+
+</div>
+
+<!-- Prediction -->
+
+<div class="info-card">
+
+<i class="fa-solid fa-heart-pulse card-icon"></i>
+
+<h3>Diagnosis</h3>
+
+{% if prediction == "Liver Disease Detected" %}
+
+<p class="prediction disease">
+
+{{ prediction }}
+
+</p>
+
+{% else %}
+
+<p class="prediction healthy">
+
+{{ prediction }}
+
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- Confidence -->
+
+<div class="info-card">
+
+<i class="fa-solid fa-chart-line card-icon"></i>
+
+<h3>Prediction Confidence</h3>
+
+<h2>{{ confidence }}%</h2>
+
+<div class="progress">
+
+<div class="progress-bar"></div>
+
+</div>
+
+</div>
+
+<!-- Risk -->
+
+<div class="info-card">
+
+<i class="fa-solid fa-triangle-exclamation card-icon"></i>
+
+<h3>Risk Level</h3>
+
+{% if risk=="HIGH" %}
+
+<span class="risk high">
+
+HIGH
+
+</span>
+
+{% else %}
+
+<span class="risk low">
+
+LOW
+
+</span>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- Recommendation -->
+
+<div class="recommendation">
+
+<h2>
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctor's Recommendation
+
+</h2>
+
+<ul>
+
+{% for item in recommendation %}
+
+<li>
+
+<i class="fa-solid fa-circle-check"></i>
+
+{{ item }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="buttons">
+
+<a href="/" class="btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Check Another Patient
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

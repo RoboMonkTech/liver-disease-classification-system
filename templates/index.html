@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Liver Disease Classification System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="header">
+
+<h1>
+
+<i class="fa-solid fa-heart-pulse"></i>
+
+Liver Disease Classification System
+
+</h1>
+
+<p>
+
+AI Powered Healthcare Prediction Using Machine Learning
+
+</p>
+
+</div>
+
+<form action="/predict" method="POST">
+
+<div class="grid">
+
+<!-- Patient Name -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-user"></i>
+
+Patient Name
+
+</label>
+
+<input
+
+type="text"
+
+name="patient_name"
+
+placeholder="Enter Patient Name"
+
+autocomplete="off"
+
+required>
+
+</div>
+
+<!-- Age -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Age
+
+</label>
+
+<input
+
+type="number"
+
+name="age"
+
+placeholder="Enter Age"
+
+min="1"
+
+max="100"
+
+required>
+
+</div>
+
+<!-- Gender -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-venus-mars"></i>
+
+Gender
+
+</label>
+
+<select
+
+name="gender"
+
+required>
+
+<option value="">Select Gender</option>
+
+<option>Male</option>
+
+<option>Female</option>
+
+</select>
+
+</div>
+
+<!-- BMI -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-weight-scale"></i>
+
+Body Mass Index (BMI)
+
+</label>
+
+<input
+
+type="number"
+
+step="0.1"
+
+min="10"
+
+max="60"
+
+placeholder="Example : 24.5"
+
+name="bmi"
+
+required>
+
+</div>
+
+<!-- Smoking -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-smoking"></i>
+
+Smoking Status
+
+</label>
+
+<select
+
+name="smoking_status"
+
+required>
+
+<option value="">Select Smoking Status</option>
+
+<option>Never</option>
+
+<option>Former Smoker</option>
+
+<option>Current Smoker</option>
+
+</select>
+
+</div>
+
+<!-- Alcohol -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-wine-glass"></i>
+
+Alcohol Consumption
+
+</label>
+
+<select
+
+name="alcohol_consumption"
+
+required>
+
+<option value="">Select Alcohol Consumption</option>
+
+<option>Never</option>
+
+<option>Occasional</option>
+
+<option>Regular</option>
+
+</select>
+
+</div>
+
+<!-- ALT -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-vial"></i>
+
+ALT (SGPT)
+
+</label>
+
+<input
+
+type="number"
+
+step="0.1"
+
+min="0"
+
+placeholder="Example : 55"
+
+name="alt"
+
+required>
+
+</div>
+
+<!-- AST -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-vial-circle-check"></i>
+
+AST (SGOT)
+
+</label>
+
+<input
+
+type="number"
+
+step="0.1"
+
+min="0"
+
+placeholder="Example : 48"
+
+name="ast"
+
+required>
+
+</div>
+
+<!-- Bilirubin -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-droplet"></i>
+
+Bilirubin
+
+</label>
+
+<input
+
+type="number"
+
+step="0.1"
+
+min="0"
+
+placeholder="Example : 1.2"
+
+name="bilirubin"
+
+required>
+
+</div>
+
+<!-- Albumin -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-flask"></i>
+
+Albumin
+
+</label>
+
+<input
+
+type="number"
+
+step="0.1"
+
+min="0"
+
+placeholder="Example : 4.2"
+
+name="albumin"
+
+required>
+
+</div>
+
+<!-- ALP -->
+
+<div class="input-group">
+
+<label>
+
+<i class="fa-solid fa-microscope"></i>
+
+Alkaline Phosphatase
+
+</label>
+
+<input
+
+type="number"
+
+step="0.1"
+
+min="0"
+
+placeholder="Example : 180"
+
+name="alk_phosphatase"
+
+required>
+
+</div>
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-stethoscope"></i>
+
+Predict Liver Disease
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

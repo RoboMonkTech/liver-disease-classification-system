@@ -1,0 +1,600 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.container{
+
+    width:100%;
+
+    max-width:1300px;
+
+}
+
+.card,
+.result-card{
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+    border:1px solid rgba(255,255,255,.2);
+
+}
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+.header h1{
+
+    color:#fff;
+
+    font-size:38px;
+
+    margin-bottom:10px;
+
+}
+
+.header p{
+
+    color:#dbeafe;
+
+    font-size:18px;
+
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:22px;
+
+}
+
+.input-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.input-group label{
+
+    color:white;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+    font-size:15px;
+
+}
+
+.input-group i{
+
+    color:#7dd3fc;
+
+    margin-right:8px;
+
+}
+
+.input-group input,
+
+.input-group select{
+
+    padding:14px 16px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    background:white;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+.input-group input:focus,
+.input-group select:focus{
+
+    border:2px solid #38bdf8;
+
+    box-shadow:0 0 15px rgba(56,189,248,.5);
+
+}
+
+button{
+
+    width:100%;
+
+    margin-top:35px;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#10b981,#059669);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 25px rgba(16,185,129,.45);
+
+}
+
+.dashboard{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:22px;
+
+    margin-top:30px;
+
+}
+
+.info-card{
+
+    background:rgba(255,255,255,.15);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    transition:.35s;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.info-card:hover{
+
+    transform:translateY(-8px);
+
+    background:rgba(255,255,255,.20);
+
+}
+
+.card-icon{
+
+    font-size:42px;
+
+    color:#7dd3fc;
+
+    margin-bottom:15px;
+
+}
+
+.info-card h3{
+
+    color:white;
+
+    margin-bottom:12px;
+
+    font-size:18px;
+
+}
+
+.info-card p{
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+
+.prediction{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+}
+
+.disease{
+
+    color:#ef4444;
+
+}
+
+.healthy{
+
+    color:#22c55e;
+
+}
+
+.progress{
+
+    width:100%;
+
+    height:12px;
+
+    background:#d1d5db;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:15px;
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#22c55e,#10b981);
+
+    animation:progressAnimation 2s ease;
+
+}
+/* ==========================================================
+   RISK BADGES
+========================================================== */
+
+.risk{
+
+    display:inline-block;
+
+    padding:10px 25px;
+
+    border-radius:30px;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:white;
+
+    margin-top:10px;
+
+}
+
+.high{
+
+    background:#ef4444;
+
+    box-shadow:0 0 20px rgba(239,68,68,.45);
+
+}
+
+.low{
+
+    background:#22c55e;
+
+    box-shadow:0 0 20px rgba(34,197,94,.45);
+
+}
+
+/* ==========================================================
+   RECOMMENDATION
+========================================================== */
+
+.recommendation{
+
+    margin-top:35px;
+
+    background:rgba(255,255,255,.15);
+
+    padding:30px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.recommendation h2{
+
+    color:white;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+}
+
+.recommendation ul{
+
+    list-style:none;
+
+}
+
+.recommendation li{
+
+    color:white;
+
+    padding:12px 0;
+
+    font-size:16px;
+
+    border-bottom:1px solid rgba(255,255,255,.12);
+
+}
+
+.recommendation li:last-child{
+
+    border-bottom:none;
+
+}
+
+.recommendation i{
+
+    color:#22c55e;
+
+    margin-right:12px;
+
+}
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+.buttons{
+
+    text-align:center;
+
+    margin-top:35px;
+
+}
+
+.btn{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    padding:15px 35px;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 25px rgba(37,99,235,.45);
+
+}
+
+/* ==========================================================
+   ANIMATIONS
+========================================================== */
+
+@keyframes progressAnimation{
+
+    from{
+
+        width:0;
+
+    }
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+
+.header i{
+
+    color:#38bdf8;
+
+    animation:pulse 1.8s infinite;
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.15);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#38bdf8;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#e5e7eb;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+    .card,
+    .result-card{
+
+        padding:30px;
+
+    }
+
+    .header h1{
+
+        font-size:30px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    body{
+
+        padding:20px;
+
+    }
+
+    .grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .dashboard{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .header h1{
+
+        font-size:26px;
+
+    }
+
+    .header p{
+
+        font-size:15px;
+
+    }
+
+    button{
+
+        font-size:16px;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+        display:block;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .card,
+    .result-card{
+
+        padding:20px;
+
+        border-radius:18px;
+
+    }
+
+    .header h1{
+
+        font-size:22px;
+
+    }
+
+    .card-icon{
+
+        font-size:34px;
+
+    }
+
+    .prediction{
+
+        font-size:20px;
+
+    }
+
+}
